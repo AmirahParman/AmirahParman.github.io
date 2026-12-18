@@ -23,11 +23,11 @@ export class jobDescription {
         let whenToShowMonths = excessMonthsFromYear != 0 && (monthsOfWorking > 1 || excessMonthsFromYear > 1);
         let whenToShowMonth = excessMonthsFromYear != 0 && (monthsOfWorking == 1 || excessMonthsFromYear == 1);
 
-        let whenToShowYear = monthsOfWorking == 12 || (monthsOfWorking > 12 && excessMonthsFromYear == 0);
-        let whenToShowYears = monthsOfWorking > 12;
+        let yearsOfWorking = Math.floor(monthsOfWorking / 12);
+        let whenToShowYear = yearsOfWorking == 1;
+        let whenToShowYears = yearsOfWorking > 1;
 
         let result = '';
-        let yearsOfWorking = Math.round(monthsOfWorking / 12);
 
         if (whenToShowYear) {
             result += `${yearsOfWorking} year`;
