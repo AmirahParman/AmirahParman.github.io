@@ -1,3 +1,30 @@
 .referral-info{
     padding-bottom: 4px;
 }
+
+@media screen {
+    :host {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: 1.25rem 2rem;
+    }
+
+    h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+
+    .referral-info {
+        padding-bottom: 0;
+    }
+
+    h4 {
+        margin: 0 0 0.25rem;
+    }
+
+    p {
+        margin: 0 0 0.25rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+}

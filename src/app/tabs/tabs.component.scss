@@ -9,6 +9,21 @@
     }
 }
 
+@media screen {
+    .tabs {
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        margin: 0;
+        padding: 1.25rem 0.25rem 1rem;
+
+        .tabs-title {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    }
+}
+
 @media print {
     .tabs {
         display: none;

@@ -16,3 +16,42 @@ ul {
     display: flex;
     align-items: start;
 }
+
+@media screen {
+    .list-of-certification {
+        display: grid;
+        grid-template-columns: 10rem minmax(0, 1fr);
+        column-gap: 1.5rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .date-certified {
+        padding-top: 0;
+        font-size: 0.9375rem;
+    }
+
+    .name-of-certifications {
+        padding-left: 0;
+    }
+
+    ul {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+    }
+
+    li {
+        margin-bottom: 0.125rem;
+    }
+}
+
+@media only screen and (width < 600px) {
+    .list-of-certification {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.25rem;
+        margin-bottom: 1.125rem;
+    }
+
+    .date-certified {
+        font-weight: bold;
+    }
+}

@@ -21,11 +21,6 @@ h2 {
     color: #343a40;
 }
 
-h2.section-title {
-    padding: 3px 0px 1px 5px;
-}
-
-
 a {
     text-decoration: none;
 
@@ -33,6 +28,10 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
 }
 
 .header {
@@ -77,6 +76,122 @@ div.container {
     width: 90%;
 }
 
+/*
+ * Screen layout: spacing scale, type scale and responsive behaviour.
+ * Print keeps its own rules below, untouched.
+ */
+@media screen {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        line-height: 1.25;
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+        margin: 0 0 1rem;
+    }
+
+    h2 {
+        font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+        margin: 0 0 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.125rem;
+    }
+
+    h4 {
+        font-size: 1rem;
+    }
+
+    p {
+        margin: 0 0 1rem;
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    li {
+        margin-bottom: 0.25rem;
+    }
+
+    hr {
+        margin: 2.5rem 0;
+    }
+
+    .main-container {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 clamp(0.75rem, 3vw, 2rem) 3rem;
+    }
+
+    div.container {
+        gap: 1.5rem;
+        align-items: flex-start;
+
+        // the main column: let it shrink so wide content (images, long words) can't push the page sideways
+        > div:first-child {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        div.content-container {
+            padding: clamp(1.25rem, 3.5vw, 2.5rem);
+        }
+    }
+
+    .header {
+        padding: clamp(1.25rem, 3.5vw, 2.5rem);
+        margin-bottom: 1.25rem;
+
+        > p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    div.navigation-container {
+        flex: 0 0 12rem;
+        padding-left: 0;
+        align-self: stretch;
+    }
+
+    div.sticky-navigator {
+        top: 1.25rem;
+        width: 100%;
+        min-width: 0;
+        row-gap: 0.75rem;
+        padding-top: 0.5rem;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    [id] {
+        scroll-margin-top: 1.25rem;
+    }
+}
+
 @media print {
     div.container {
         width: 100%;
@@ -103,6 +218,10 @@ div.container {
         font-size: 17px;
     }
 
+    h2.section-title {
+        padding: 3px 0px 1px 5px;
+    }
+
     hr {
         border-color: #F3F5F6;
         opacity: 40%;
@@ -113,16 +232,9 @@ div.container {
     }
 }
 
-@media only screen and (width < 600px) {
-    div.container {
-        width: 100%;
-    }
-
+// Side navigator needs room; below this the page content gets the full width
+@media only screen and (width < 960px) {
     div.navigation-container {
         display: none;
-    }
-
-    div.main-container {
-        width: 95%;
     }
 }

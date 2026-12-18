@@ -2,6 +2,17 @@
     margin-bottom: 0;
 }
 
+@media screen {
+    ul.skills-to-print {
+        columns: 3 14rem;
+        column-gap: 2rem;
+    }
+
+    li.skills-list {
+        break-inside: avoid;
+    }
+}
+
 @media print {
     ul.skills-to-print {
         padding: 0;
