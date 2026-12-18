@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { jobDescription as JobDescription } from 'src/app/models/job-description';
 
 @Component({
   selector: 'app-job-descriptions',
   templateUrl: './job-descriptions.component.html',
-  styleUrls: ['./job-descriptions.component.scss']
+  styleUrls: ['./job-descriptions.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class JobDescriptionsComponent implements OnInit {
   datas: JobDescription[] = [];

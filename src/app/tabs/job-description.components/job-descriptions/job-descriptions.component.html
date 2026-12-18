@@ -1,20 +1,26 @@
 <div class="jd-container">
-    <div class="jd-content-container" *ngFor="let data of datas">
+    @for (data of datas; track data) {
+    <div class="jd-content-container">
         <div>
             <h1 [id]="data.id"></h1>
             <div class="years-container">
-                <p>{{data.fromDate | date:'MMM y'}} - <span *ngIf="!data.isCurrent">{{data.toDate | date:'MMM
-                        y'}}</span> <span *ngIf="data.isCurrent">Current</span></p>
+                <p>{{data.fromDate | date:'MMM y'}} -
+                    @if (!data.isCurrent) {<span>{{data.toDate | date:'MMM y'}}</span>}
+                    @if (data.isCurrent) {<span>Current</span>}
+                </p>
                 <p class="years-of-experience">({{data.calculatedYears()}})</p>
             </div>
             <div class="company">{{data.company}}</div>
             <div>{{data.description}}</div>
         </div>
         <div>
-            <ul *ngFor="let system of data.systems">
+            @for (system of data.systems; track system) {
+            <ul>
                 <li>{{[system]}}</li>
             </ul>
+            }
             <hr>
         </div>
     </div>
+    }
 </div>

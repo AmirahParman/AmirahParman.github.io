@@ -15,7 +15,7 @@ import { CertificationsComponent } from './tabs/main-resume-components/certifica
 import { ReferralsComponent } from './tabs/main-resume-components/referrals/referrals.component';
 import { GalleryComponent } from './tabs/gallery.components/gallery.component';
 import { ReadJsonFileService } from './services/read-json-file.service';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -35,11 +35,11 @@ import { HttpClientModule } from '@angular/common/http';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-    HttpClientModule
+    AppRoutingModule
   ],
   providers: [
-    ReadJsonFileService
+    ReadJsonFileService,
+    provideHttpClient(withXhr(), withInterceptorsFromDi())
   ],
   bootstrap: [AppComponent]
 })

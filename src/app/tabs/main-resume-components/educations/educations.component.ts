@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Education } from 'src/app/models/education';
 
 @Component({
   selector: 'app-educations',
   templateUrl: './educations.component.html',
-  styleUrls: ['./educations.component.scss']
+  styleUrls: ['./educations.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class EducationsComponent implements OnInit {
   datas: Education[] = [];

@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Referral } from 'src/app/models/referral';
 import { ReadJsonFileService } from 'src/app/services/read-json-file.service';
 
 @Component({
   selector: 'app-referrals',
   templateUrl: './referrals.component.html',
-  styleUrls: ['./referrals.component.scss']
+  styleUrls: ['./referrals.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ReferralsComponent implements OnInit {
   datas: Referral[] = []

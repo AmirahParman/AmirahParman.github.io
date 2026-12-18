@@ -1,38 +1,49 @@
 <h2 class="section-title-print">Education</h2>
-<div class="container-education" *ngFor="let data of datas">
+@for (data of datas; track data) {
+  <div class="container-education">
     <div class="date-container">
-        <p>{{data.fromDate | date:'MMM y'}} - {{data.toDate | date:'MMM y'}}</p>
+      <p>{{data.fromDate | date:'MMM y'}} - {{data.toDate | date:'MMM y'}}</p>
     </div>
-
     <div class="education-details-container">
-        <h3 class="uni-name">{{data.uniName}}</h3>
-        <h4>{{data.nameOfCourse}}</h4>
-        <span>CGPA: {{data.cgpa}}</span>
-        <div *ngIf="data.achievements.length > 0">
-            <p class="sub-title">Achievements</p>
-            <ul>
-                <li *ngFor="let achievement of data.achievements">
-                    {{achievement}}
-                </li>
-            </ul>
+      <h3 class="uni-name">{{data.uniName}}</h3>
+      <h4>{{data.nameOfCourse}}</h4>
+      <span>CGPA: {{data.cgpa}}</span>
+      @if (data.achievements.length > 0) {
+        <div>
+          <p class="sub-title">Achievements</p>
+          <ul>
+            @for (achievement of data.achievements; track achievement) {
+              <li>
+                {{achievement}}
+              </li>
+            }
+          </ul>
         </div>
-
-        <div *ngIf="data.volunteerWorks.length >0">
-            <p class="sub-title">Volunteer Work</p>
-            <ul>
-                <li *ngFor="let volunteerWork of data.volunteerWorks">
-                    {{volunteerWork}}
-                </li>
-            </ul>
+      }
+      @if (data.volunteerWorks.length >0) {
+        <div>
+          <p class="sub-title">Volunteer Work</p>
+          <ul>
+            @for (volunteerWork of data.volunteerWorks; track volunteerWork) {
+              <li>
+                {{volunteerWork}}
+              </li>
+            }
+          </ul>
         </div>
-
-        <div *ngIf="data.subjects.length > 0">
-            <p class="sub-title">Subjects</p>
-            <ul>
-                <li *ngFor="let subject of data.subjects">
-                    {{subject}}
-                </li>
-            </ul>
+      }
+      @if (data.subjects.length > 0) {
+        <div>
+          <p class="sub-title">Subjects</p>
+          <ul>
+            @for (subject of data.subjects; track subject) {
+              <li>
+                {{subject}}
+              </li>
+            }
+          </ul>
         </div>
+      }
     </div>
-</div>
+  </div>
+}
